@@ -21,6 +21,8 @@ public class MovieInfo {
     }
 
     public CatalogItem getFallbackCatalogItem(Rating rating, Exception ex){
+        System.out.println("MOVIE FALLBACK");
+        System.out.println(ex.getClass());
         return new CatalogItem("movie name is not found", "", rating.getRating());
     }
 

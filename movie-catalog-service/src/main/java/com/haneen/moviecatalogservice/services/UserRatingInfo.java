@@ -17,11 +17,13 @@ public class UserRatingInfo {
     private RestTemplate restTemplate;
 
     @CircuitBreaker(name = "movieCatalog", fallbackMethod = "getFallbackUserRating")
-    public UserRating getUserRating(@PathVariable String userId){
+    public UserRating getUserRating(String userId){
         return restTemplate.getForObject("http://ratings-data-service/ratingsdata/user/" + userId, UserRating.class);
     }
 
     public UserRating getFallbackUserRating(String userId, Exception ex){
+        System.out.println("RATING FALLBACK");
+        System.out.println(ex.getClass());
         UserRating userRating = new UserRating();
         userRating.setUserId(userId);
         userRating.setRatings(Arrays.asList(

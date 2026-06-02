@@ -22,7 +22,14 @@ public class MovieResource {
 
     @GetMapping("/{movieId}")
     public Movie getMovieInfo(@PathVariable String movieId){
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+
         MovieSummary movieSummary = restTemplate.getForObject("https://api.themoviedb.org/3/movie/"+ movieId +"?api_key="+ apiKey, MovieSummary.class);
+
         return new Movie(movieId,movieSummary.getTitle(),movieSummary.getOverview());
     }
 }
